@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIÊN ĐẠI — Đoán Tuổi Bằng Ký Ức & Tự Học</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-subtle: #EFECE5;
+      --ink: #1A1A1A;
+      --ink-muted: #66625B;
+      --border: #E3DFD6;
+      --border-strong: #C9C3B8;
+      --accent: #D9532F;
+      --accent-hover: #B84222;
+      --accent-soft: #FCECE7;
+      --sage: #2E7D5B;
+      --sage-soft: #E6F3ED;
+      --amber: #B4690E;
+      --amber-soft: #FDF3E3;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 12px rgba(26, 26, 26, 0.04);
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Top progress hairline */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Shell */
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 18px 18px 48px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .brand-dot {
+      color: var(--accent);
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .icon-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Main content area */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .view {
+      display: none;
+      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Editorial elements */
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-bottom: 26px;
+      max-width: 520px;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .meta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .meta-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .meta-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.16s ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .btn-ghost {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .btn-ghost:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 18px;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .sync-dot.online { background: var(--sage); }
+    .sync-dot.local { background: var(--amber); }
+
+    /* Quiz view */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .quiz-step {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .quiz-phase {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+    .quiz-phase.adaptive {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #F4C7B9;
+    }
+
+    .question-text {
+      font-size: clamp(20px, 4.2vw, 25px);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+    .question-hint {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      box-shadow: var(--shadow);
+    }
+    .option-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .option-card:active {
+      transform: scale(0.99);
+    }
+    .option-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .option-key {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .option-card.selected .option-key {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .option-body {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      min-height: 36px;
+    }
+
+    /* Interactive Hearing Test */
+    .hearing-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .wave-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 44px;
+      margin-bottom: 14px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      padding: 0 12px;
+    }
+    .wave-bar {
+      width: 4px;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--border-strong);
+      transition: height 0.15s ease, background 0.15s ease;
+    }
+    .wave-bar-wrap.playing .wave-bar {
+      background: var(--accent);
+      animation: wavePulse 0.6s infinite ease-in-out alternate;
+    }
+    @keyframes wavePulse {
+      from { height: 6px; }
+      to { height: 28px; }
+    }
+
+    .freq-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .freq-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+    }
+    .freq-row.playing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .freq-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .freq-hz {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .freq-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .freq-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mini-btn:hover {
+      border-color: var(--ink);
+    }
+    .mini-btn.pick {
+      background: var(--ink);
+      color: #FFF;
+      border-color: var(--ink);
+    }
+    .mini-btn.pick:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Interactive Reaction Test */
+    .reaction-box {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.12s ease, border-color 0.12s ease;
+      box-shadow: var(--shadow);
+    }
+    .reaction-box.waiting {
+      background: #F4EFE6;
+      border-color: var(--border-strong);
+    }
+    .reaction-box.ready {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+    .reaction-box.early {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .reaction-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .reaction-sub {
+      font-size: 14px;
+      opacity: 0.85;
+    }
+    .reaction-chips {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+    .chip.done {
+      border-color: var(--sage);
+      color: var(--sage);
+      background: var(--sage-soft);
+    }
+
+    /* Analyzing view */
+    .analyze-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .analyze-num {
+      font-family: var(--font-mono);
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 10px 0 6px;
+    }
+    .analyze-log {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Result view */
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .result-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .result-age-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .result-age {
+      font-family: var(--font-mono);
+      font-size: clamp(48px, 11vw, 64px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+      letter-spacing: -0.04em;
+    }
+    .result-unit {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .result-year-badge {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 99px;
+      color: var(--ink);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+    .stat-tile-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .stat-tile-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .reading-box {
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      padding: 13px 15px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .clues-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .clue-tag {
+      font-size: 12px;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    /* Verification & Learning Box */
+    .verify-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .verify-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .verify-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+    .verify-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .age-input {
+      width: 96px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      background: var(--bg);
+      text-align: center;
+    }
+    .age-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .verify-feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      display: none;
+    }
+    .verify-feedback.show { display: block; }
+    .verify-feedback.ok {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid #C2E2D4;
+    }
+    .verify-feedback.warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #F3D9B1;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .result-actions > button {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 44px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .bar-label {
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+    .bar-fill.good { background: var(--sage); }
+    .bar-count {
+      font-family: var(--font-mono);
+      text-align: right;
+      color: var(--ink-muted);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+    }
+    .badge-err {
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-err.perfect { background: var(--sage-soft); color: var(--sage); }
+    .badge-err.close { background: var(--amber-soft); color: var(--amber); }
+    .badge-err.far { background: var(--accent-soft); color: var(--accent); }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .help-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #FFF;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 99px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 520px) {
+      .meta-strip, .result-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .meta-strip .meta-box:last-child,
+      .result-grid .stat-tile:last-child {
+        grid-column: span 2;
+      }
+      .brand-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="btnHome" type="button" aria-label="Về trang chủ">
+        <span class="brand-title">NIÊN ĐẠI<span class="brand-dot">.</span></span>
+        <span class="brand-tag" id="yearBadge">2026</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnSound" type="button" title="Bật/tắt âm thanh nền và hiệu ứng">
+          <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+          <svg id="soundIconOn" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <span id="soundLabel">Âm thanh: Tắt</span>
+        </button>
+        <button class="icon-btn" id="btnStats" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span>Thống kê</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- HOME VIEW -->
+      <section class="view active" id="viewHome">
+        <div class="kicker">Bài đo ký ức & phản xạ · 12 câu thích ứng</div>
+        <h1 class="hero-title">Không cần hỏi năm sinh, vẫn đoán sát tuổi bạn.</h1>
+        <p class="hero-sub">
+          Hệ thống kết hợp dấu ấn văn hóa Việt Nam, thói quen nhắn tin, test thính lực tần số cao và tốc độ phản xạ — tự học lại trọng số sau mỗi lượt bạn bè xác nhận.
+        </p>
+
+        <div class="meta-strip">
+          <div class="meta-box">
+            <div class="meta-val" id="homeCount">0</div>
+            <div class="meta-label">Lượt đã xác nhận</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-val" id="homeMae">—</div>
+            <div class="meta-label">Sai số TB (MAE)</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-val" id="homeHitRate">—</div>
+            <div class="meta-label">Tỷ lệ lệch ≤ 2 tuổi</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button class="btn-primary" id="btnStart" type="button">
+            <span>Bắt đầu đo tuổi</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+          <button class="btn-secondary" id="btnOpenSyncFromHome" type="button">Cài đặt đồng bộ nhóm</button>
+        </div>
+
+        <div class="sync-pill" id="homeSyncStatus">
+          <span class="sync-dot local" id="homeSyncDot"></span>
+          <span id="homeSyncText">Chế độ cục bộ (localStorage) · Dán URL Firebase để học chung cả nhóm</span>
+        </div>
+      </section>
+
+      <!-- QUIZ VIEW -->
+      <section class="view" id="viewQuiz">
+        <div class="quiz-meta">
+          <span class="quiz-step" id="quizStep">CÂU 01 / 12</span>
+          <span class="quiz-phase" id="quizPhase">Vòng 1 · Khoanh vùng</span>
+        </div>
+        <h2 class="question-text" id="questionText"></h2>
+        <p class="question-hint" id="questionHint"></p>
+
+        <div id="questionContainer"></div>
+
+        <div class="quiz-footer">
+          <button class="btn-ghost" id="btnBack" type="button">← Quay lại</button>
+          <span style="font-family:var(--font-mono); font-size:11px; color:var(--ink-muted);" id="liveRangeHint"></span>
+        </div>
+      </section>
+
+      <!-- ANALYZING VIEW -->
+      <section class="view" id="viewAnalyze">
+        <div class="analyze-card">
+          <div class="kicker" style="justify-content:center;">Đang đối chiếu phân bố xác suất</div>
+          <div class="analyze-num" id="analyzeCounter">2000</div>
+          <div class="analyze-log" id="analyzeLog">Loại nhiễu ngoại lai · Tổng hợp 12 tín hiệu...</div>
+        </div>
+      </section>
+
+      <!-- RESULT VIEW -->
+      <section class="view" id="viewResult">
+        <div class="result-card">
+          <div class="kicker">Kết quả dự đoán</div>
+          <div class="result-top">
+            <div class="result-age-wrap">
+              <span class="result-age" id="resAge">20</span>
+              <span class="result-unit">tuổi</span>
+            </div>
+            <span class="result-year-badge" id="resYearBadge">Ước tính sinh năm 2006</span>
+          </div>
+
+          <div class="result-grid">
+            <div class="stat-tile">
+              <div class="stat-tile-val" id="resConf">88%</div>
+              <div class="stat-tile-label">Độ tự tin mô hình</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-val" id="resSoul">24 tuổi</div>
+              <div class="stat-tile-label">Tuổi tâm hồn</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-val" id="resBio">—</div>
+              <div class="stat-tile-label">Thính lực / Phản xạ</div>
+            </div>
+          </div>
+
+          <div class="reading-box" id="resReading"></div>
+          <div class="clues-list" id="resClues"></div>
+        </div>
+
+        <div class="verify-card" id="verifyBox">
+          <div class="verify-title">Tôi đoán có chuẩn không?</div>
+          <div class="verify-sub">Xác nhận tuổi thật để tính sai số và giúp hệ thống tự tinh chỉnh trọng số cho lượt sau.</div>
+          <div class="verify-controls">
+            <button class="btn-primary" id="btnExactHit" type="button" style="padding:10px 16px; font-size:13px;">Chuẩn xác (lệch 0)</button>
+            <input class="age-input" id="realAgeInput" type="number" min="8" max="80" placeholder="Tuổi thật" />
+            <button class="btn-secondary" id="btnSubmitRealAge" type="button" style="padding:10px 14px; font-size:13px;">Gửi để học</button>
+          </div>
+          <div class="verify-feedback" id="verifyFeedback"></div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-primary" id="btnDownloadCard" type="button">Tải thẻ kết quả (PNG)</button>
+          <button class="btn-secondary" id="btnRetry" type="button">Chơi lại từ đầu</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- STATS & SYNC MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title" id="modalTitle">Thống kê tự học & Đồng bộ</span>
+        <button class="btn-ghost" id="btnCloseModal" type="button">Đóng ✕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="overview" type="button">Thống kê sai số</button>
+        <button class="tab-btn" data-tab="sync" type="button">Đồng bộ Firebase</button>
+      </div>
+
+      <!-- Tab Overview -->
+      <div class="tab-pane active" id="tabOverview">
+        <div class="meta-strip" style="margin-bottom:16px;">
+          <div class="meta-box">
+            <div class="meta-val" id="mCount">0</div>
+            <div class="meta-label">Tổng mẫu học</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-val" id="mMae">—</div>
+            <div class="meta-label">Sai số TB (MAE)</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-val" id="mHit">—</div>
+            <div class="meta-label">Lệch ≤ 2 tuổi</div>
+          </div>
+        </div>
+
+        <div class="field-label">Phân bố độ lệch</div>
+        <div class="bar-chart" id="errChart"></div>
+
+        <div class="field-label">Lịch sử xác nhận gần nhất</div>
+        <div class="history-list" id="historyList"></div>
+
+        <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
+          <button class="btn-secondary" id="btnExportJson" type="button" style="padding:8px 12px; font-size:12px;">Xuất JSON</button>
+          <button class="btn-secondary" id="btnImportJson" type="button" style="padding:8px 12px; font-size:12px;">Nhập JSON</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none" />
+          <button class="btn-ghost" id="btnResetLocal" type="button" style="margin-left:auto; color:var(--accent);">Xóa log cục bộ</button>
+        </div>
+      </div>
+
+      <!-- Tab Sync -->
+      <div class="tab-pane" id="tabSync">
+        <label class="field-label" for="firebaseUrlInput">Firebase Realtime Database URL</label>
+        <input class="text-input" id="firebaseUrlInput" type="url" placeholder="https://ten-project-default-rtdb.asia-southeast1.firebasedatabase.app" />
+        <p class="help-note">
+          Dán URL Firebase RTDB (chế độ Test Mode) vào đây rồi bấm <strong>Lưu & Đồng bộ</strong>. Mỗi lượt xác nhận sẽ dùng <code>POST /sessions.json</code> để nối log riêng, không ghi đè nhau. Bạn cũng có thể dán cố định vào biến <code>DEFAULT_FIREBASE_URL</code> ở đầu code trước khi đẩy lên GitHub Pages.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-primary" id="btnSaveFirebase" type="button" style="padding:10px 16px; font-size:13px;">Lưu & Đồng bộ ngay</button>
+          <button class="btn-secondary" id="btnClearFirebase" type="button" style="padding:10px 14px; font-size:13px;">Ngắt kết nối</button>
+        </div>
+        <div class="verify-feedback" id="syncStatusBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // CẤU HÌNH ĐỒNG BỘ NHÓM (Dán 1 dòng URL Firebase Realtime Database vào đây
+      // trước khi đẩy lên GitHub Pages để mọi người tự động học chung).
+      // Ví dụ: "https://your-app-default-rtdb.asia-southeast1.firebasedatabase.app"
+      // =========================================================================
+      const DEFAULT_FIREBASE_URL = '';
+
+      const CURRENT_YEAR = new Date().getFullYear();
+      const MIN_YEAR = 1978;
+      const MAX_YEAR = CURRENT_YEAR - 10; // ~2016
+      const PRIOR_INERTIA = 8; // Số mẫu mồi giữ ổn định trọng số lúc đầu
+      const STORAGE_SESSIONS_KEY = 'niendai_sessions_v1';
+      const STORAGE_FB_KEY = 'niendai_firebase_url_v1';
+
+      // =========================================================================
+      // NGÂN HÀNG CÂU HỎI (Phương án 2: Giấu bài hoàn toàn — Văn hóa Việt Nam)
+      // =========================================================================
+      const ROUND1_QUESTIONS = [
+        {
+          id: 'q_first_platform',
+          tier: 1,
+          text: 'Nền tảng mạng xã hội hoặc nhắn tin ĐẦU TIÊN bạn tự lập nick dùng thường xuyên?',
+          hint: 'Chọn thứ gắn với giai đoạn đầu bạn bắt đầu lên mạng.',
+          weight: 1.55,
+          options: [
+            { id: 'yahoo', label: 'Yahoo! Messenger, Yahoo! 360 hoặc Blog', mean: 1991, std: 4.2, clue: 'từng dùng Yahoo!' },
+            { id: 'zing', label: 'Zing Me, Ola hoặc Facebook thời Nông Trại Vui Vẻ', mean: 1998, std: 3.4, clue: 'gắn với thời Zing Me / Facebook đời đầu' },
+            { id: 'fb_react', label: 'Facebook giai đoạn đã có nút cảm xúc (Haha/Wow) & Messenger riêng', mean: 2005, std: 3.0, clue: 'lên Facebook từ thời có nút cảm xúc' },
+            { id: 'tiktok_ig', label: 'Instagram, TikTok, Discord hoặc Zalo là chính', mean: 2010, std: 2.8, clue: 'khởi đầu trực tiếp từ TikTok/IG/Discord' }
+          ]
+        },
+        {
+          id: 'q_first_phone',
+          tier: 1,
+          text: 'Chiếc điện thoại ĐẦU TIÊN thực sự là của riêng bạn?',
+          hint: 'Không tính máy mượn tạm của bố mẹ.',
+          weight: 1.45,
+          options: [
+            { id: 'brick', label: 'Cục gạch phím số (Nokia 1110i, 1202, 1280...)', mean: 1991, std: 4.5, clue: 'khởi đầu bằng điện thoại cục gạch' },
+            { id: 'qwerty', label: 'Nắp gập / trượt, bàn phím QWERTY hoặc cảm ứng bút đời đầu', mean: 1997, std: 3.4, clue: 'từng xài máy nắp trượt / QWERTY' },
+            { id: 'home_btn', label: 'Smartphone có nút Home vật lý (iPhone 4–6, Samsung Galaxy J/Y, Oppo đời đầu)', mean: 2005, std: 3.1, clue: 'chiếc máy đầu là smartphone nút Home' },
+            { id: 'notch', label: 'Smartphone màn hình tràn viền / tai thỏ trở lên', mean: 2010, std: 2.8, clue: 'dùng thẳng smartphone tràn viền' }
+          ]
+        },
+        {
+          id: 'q_music_way',
+          tier: 1,
+          text: 'Hồi mới biết mê nhạc, bạn nghe và sưu tầm bài hát theo cách nào?',
+          hint: 'Nghĩ về thói quen đầu tiên chứ không phải hiện tại.',
+          weight: 1.35,
+          options: [
+            { id: 'cd_mp3', label: 'Băng cassette, đĩa CD/VCD hoặc chép file vào máy nghe nhạc MP3', mean: 1990, std: 4.5, clue: 'từng nghe băng đĩa / máy MP3 rời' },
+            { id: 'zing_mp3', label: 'Tải file .mp3 từ Zing MP3 / NhacCuaTui về máy hoặc cài nhạc chờ', mean: 1998, std: 3.6, clue: 'tải nhạc từ Zing MP3 / NCT' },
+            { id: 'yt_sc', label: 'Cày YouTube, SoundCloud hoặc tải nhạc qua mấy web đổi đuôi', mean: 2005, std: 3.1, clue: 'nghe nhạc thời YouTube / SoundCloud' },
+            { id: 'spotify_tt', label: 'Spotify, Apple Music hoặc toàn bắt nhạc từ đoạn cắt TikTok', mean: 2010, std: 2.7, clue: 'nghe nhạc thẳng trên Spotify / TikTok' }
+          ]
+        },
+        {
+          id: 'q_laugh_style',
+          tier: 1,
+          text: 'Khi nhắn tin cười thật sự với bạn thân, phản xạ gõ nhanh nhất của bạn là?',
+          hint: 'Chọn kiểu bạn gõ tự nhiên nhất không cần nghĩ.',
+          weight: 1.0,
+          options: [
+            { id: 'classic', label: 'haha, hihi, :)) hoặc =))', mean: 1996, std: 6.2, clue: 'phản xạ gõ :)) / =))' },
+            { id: 'triple', label: '=))), ))) hoặc quăng ảnh chế / sticker', mean: 2002, std: 4.6, clue: 'hay dùng =))) và meme' },
+            { id: 'emoji_joy', label: '😂, 🤣 hoặc icon mặt cười sẵn trong khung chat', mean: 1997, std: 5.8, clue: 'chuộng emoji 😂 / 🤣' },
+            { id: 'skull', label: '💀, 😭 hoặc chữ thường không hoa (cứu, ảo thật, vl)', mean: 2008, std: 2.9, clue: 'xài 💀 / 😭 kiểu Gen Z đời mới' }
+          ]
+        }
+      ];
+
+      const ROUND2_POOL = [
+        {
+          id: 'q_game_era',
+          tier: 2,
+          text: 'Tựa game nào từng làm hội bạn cùng lứa của bạn "cày" điên đảo nhất?',
+          hint: 'Chọn nhóm game gắn với kỷ niệm rõ nhất.',
+          weight: 1.55,
+          options: [
+            { id: 'vltk', label: 'Võ Lâm Truyền Kỳ, Audition, Gunbound, Boom Online', mean: 1991, std: 3.6, clue: 'dân cày Audition / Võ Lâm' },
+            { id: 'cf_lol', label: 'Đột Kích (CF), Gunny, Liên Minh (LMHT) đời đầu, Truy Kích', mean: 1999, std: 3.0, clue: 'thế hệ Đột Kích / LMHT đời đầu' },
+            { id: 'lq_pubg', label: 'Liên Quân Mobile đời đầu, Rules of Survival, PUBG Mobile', mean: 2004, std: 2.7, clue: 'gắn với PUBG / Liên Quân đời đầu' },
+            { id: 'ff_pt', label: 'Free Fire, Liên Quân, Play Together, Mini World', mean: 2007, std: 2.4, clue: 'thời Play Together / Free Fire' },
+            { id: 'roblox', label: 'Roblox (Blox Fruits), Genshin Impact, Valorant', mean: 2010, std: 2.5, clue: 'hệ Roblox / Genshin / Valorant' }
+          ]
+        },
+        {
+          id: 'q_slang',
+          tier: 2,
+          text: 'Bộ từ lóng nào từng xuất hiện dày đặc quanh bạn hồi còn đi học?',
+          hint: 'Không cần hỏi bạn có thích không, chỉ cần chọn bộ nghe quen tai nhất.',
+          weight: 1.45,
+          options: [
+            { id: 'pro', label: 'pro, kute, gà mờ, chém gió, bá đạo', mean: 1993, std: 3.8, clue: 'lớn lên cùng từ điển "pro / kute / chém gió"' },
+            { id: 'troll', label: 'trẻ trâu, ảo tưởng sức mạnh, troll, lầy lội, crush', mean: 1999, std: 3.1, clue: 'thời "troll / lầy lội / crush"' },
+            { id: 'flex', label: 'flex, overthinking, keo lì, chữa lành, red flag', mean: 2005, std: 2.7, clue: 'từ điển "flex / overthinking / chữa lành"' },
+            { id: 'sigma', label: 'sigma, skibidi, brainrot, aura, mỏ hỗn', mean: 2010, std: 2.4, clue: 'bắt sóng tốt hệ từ "sigma / brainrot"' }
+          ]
+        },
+        {
+          id: 'q_vpop',
+          tier: 2,
+          text: 'Cụm bản hit V-Pop nào từng vang khắp lớp / quán nước đúng giai đoạn bạn nhớ rõ nhất?',
+          hint: 'Chọn cụm bài nghe tên là hiện ra ngay khung cảnh cũ.',
+          weight: 1.4,
+          options: [
+            { id: 'congchua', label: 'Công Chúa Bong Bóng, Chiếc Khăn Gió Ấm, Xe Đạp', mean: 1993, std: 3.8, clue: 'ký ức Công Chúa Bong Bóng / Xe Đạp' },
+            { id: 'emcuangay', label: 'Em Của Ngày Hôm Qua, Phía Sau Một Cô Gái, Lạc Trôi', mean: 2000, std: 3.1, clue: 'lớn lên với Lạc Trôi / Em Của Ngày Hôm Qua' },
+            { id: 'songgio', label: 'Sóng Gió, Nàng Thơ, Có Chắc Yêu Là Đây, Răng Khôn', mean: 2006, std: 2.5, clue: 'giai đoạn vàng của Nàng Thơ / Sóng Gió' },
+            { id: 'seetinh', label: 'See Tình, Cắt Đôi Nỗi Sầu, Ngủ Một Mình, Trình', mean: 2010, std: 2.5, clue: 'bắt nhịp từ thời See Tình / HIEUTHUHAI' }
+          ]
+        },
+        {
+          id: 'q_cartoon',
+          tier: 2,
+          text: 'Hồi bé, bạn hay ngóng xem phim hay hoạt hình kiểu nào nhất?',
+          hint: 'Nghĩ về buổi chiều đi học về.',
+          weight: 1.35,
+          options: [
+            { id: 'sailor', label: 'Tây Du Ký 1986, Thủy Thủ Mặt Trăng, 5 Anh Em Siêu Nhân', mean: 1990, std: 4.0, clue: 'tuổi thơ Tây Du Ký / Thủy Thủ Mặt Trăng' },
+            { id: 'gao', label: 'Siêu Nhân Gao, Bảy Viên Ngọc Rồng, Gia Đình Phép Thuật', mean: 1998, std: 3.2, clue: 'tuổi thơ Siêu Nhân Gao / Gia Đình Phép Thuật' },
+            { id: 'htv3', label: 'Ben 10, Phineas & Ferb, Oggy, Doraemon lồng tiếng HTV3', mean: 2005, std: 2.8, clue: 'gắn với Oggy / Ben 10 / HTV3' },
+            { id: 'yt_kids', label: 'Ít xem TV cố định, chủ yếu mở YouTube / Netflix xem tự chọn', mean: 2010, std: 2.6, clue: 'lớn lên cùng YouTube thay vì khung giờ TV' }
+          ]
+        },
+        {
+          id: 'q_snack',
+          tier: 2,
+          text: 'Món ăn vặt cổng trường nào là "chân ái" đúng thời của bạn?',
+          hint: 'Chọn món bạn từng ăn nhiều nhất.',
+          weight: 1.2,
+          options: [
+            { id: 'omai', label: 'Ô mai dây, kẹo C, mì tôm trẻ em, kem túi 500đ', mean: 1991, std: 4.2, clue: 'ký ức ô mai dây / kem túi' },
+            { id: 'banhtrang', label: 'Bánh tráng trộn đời đầu, xiên bẩn 2k, thạch rau câu, trà chanh', mean: 1999, std: 3.4, clue: 'thời xiên bẩn 2k / bánh tráng trộn' },
+            { id: 'trasua', label: 'Trà sữa trân châu đường đen, bánh tráng cuộn, tokbokki cốc', mean: 2006, std: 2.7, clue: 'thế hệ trà sữa đường đen / tokbokki cốc' },
+            { id: 'quecay', label: 'Que cay nội địa, xúc xích nướng đá, trà chanh giã tay', mean: 2010, std: 2.6, clue: 'hệ xúc xích nướng đá / trà chanh giã tay' }
+          ]
+        },
+        {
+          id: 'q_net_pain',
+          tier: 2,
+          text: 'Cảnh "đau thương" nào với máy tính hoặc mạng bạn từng tự mình trải qua?',
+          hint: 'Chọn trải nghiệm thật nhất với bạn.',
+          weight: 1.4,
+          options: [
+            { id: 'dialup', label: 'Ra quán net trả 3.000đ/tiếng, chép nhạc bằng USB, mạng hay rớt lúc có điện thoại bàn', mean: 1990, std: 4.2, clue: 'từng đi nét 3k / chép file USB' },
+            { id: 'bkav', label: 'Tải game dính virus BKAV kêu inh ỏi, cài IDM crack, mất công trang trí trang cá nhân', mean: 1998, std: 3.3, clue: 'ký ức IDM crack / virus BKAV' },
+            { id: 'zoom_lag', label: 'Quên tắt mic lúc học/họp online, hoặc rớt Wi-Fi đúng pha giao tranh leo rank', mean: 2006, std: 2.8, clue: 'trải nghiệm quên tắt mic / rớt Wi-Fi leo rank' },
+            { id: 'smooth', label: 'Ít gặp mấy cảnh máy tính cũ đó, lớn lên đã có 4G/5G và app mượt sẵn', mean: 2011, std: 2.5, clue: 'lớn lên trong thời 4G/5G mượt sẵn' }
+          ]
+        },
+        {
+          id: 'q_meme_era',
+          tier: 2,
+          text: 'Kiểu ảnh chế / nội dung hài nào từng khiến bạn cười bò hồi mới hay lướt mạng?',
+          hint: 'Chọn giai đoạn đầu bạn biết đến meme.',
+          weight: 1.35,
+          options: [
+            { id: 'haivl', label: 'Trollface, Yao Ming, Haivl, Kem Xôi', mean: 1996, std: 3.4, clue: 'thời Haivl / Trollface' },
+            { id: 'thobaymau', label: 'Thỏ Bảy Màu đời đầu, Welax, chế truyện Doraemon, Bà Tân Vlog', mean: 2002, std: 3.0, clue: 'thời Thỏ Bảy Màu / Welax' },
+            { id: 'cheems', label: 'Chó Cheems, mèo khóc, review phim 5 phút, trend biến hình TikTok', mean: 2007, std: 2.5, clue: 'thế hệ chó Cheems / trend TikTok' },
+            { id: 'capcut', label: 'Meme AI, video POV 10 giây, mẫu CapCut giật giật', mean: 2010, std: 2.4, clue: 'gu meme AI / POV ngắn' }
+          ]
+        },
+        {
+          id: 'q_friday_night',
+          tier: 2,
+          text: '10 giờ tối thứ Sáu lý tưởng với bạn lúc này là cảnh nào?',
+          hint: 'Câu này vừa đo nhịp sống vừa đo "tuổi tâm hồn".',
+          weight: 0.75,
+          isSoul: true,
+          options: [
+            { id: 'sleep', label: 'Nằm đắp chăn xem phim rồi ngủ sớm, mai còn nghỉ ngơi / dọn nhà', mean: 1991, std: 6.5, soul: 37, clue: 'tối thứ Sáu chỉ muốn ngủ sớm' },
+            { id: 'chill', label: 'Ngồi cà phê yên tĩnh hoặc làm vài ly nhẹ với 2–3 đứa bạn thân', mean: 1998, std: 5.5, soul: 29, clue: 'thích tụ tập nhỏ yên tĩnh' },
+            { id: 'grind', label: 'Cày game, chạy deadline hoặc lướt điện thoại quên giờ', mean: 2005, std: 4.5, soul: 21, clue: 'tối thứ Sáu vẫn cày game / thức khuya' },
+            { id: 'chat_late', label: 'Nhắn tin nhóm bạn, xem video ngắn hoặc gọi Discord tới khuya', mean: 2009, std: 3.8, soul: 17, clue: 'hay thức khuya nhắn tin / Discord' }
+          ]
+        },
+        {
+          id: 'q_purchase_joy',
+          tier: 2,
+          text: 'Món đồ nào mua về xong bạn thấy "đã cái nư" nhất ở thời điểm hiện tại?',
+          hint: 'Nghĩ thật lòng, không cần chọn cho ngầu.',
+          weight: 0.75,
+          isSoul: true,
+          options: [
+            { id: 'home', label: 'Máy hút bụi, nệm ngon, nồi chiên không dầu hoặc đồ gia dụng xịn', mean: 1991, std: 6.0, soul: 38, clue: 'mê đồ gia dụng xịn' },
+            { id: 'work', label: 'Đồ công nghệ phục vụ công việc, quần áo basic chất tốt, nước hoa', mean: 1999, std: 5.2, soul: 28, clue: 'ưu tiên đồ dùng bền & tinh tế' },
+            { id: 'gear', label: 'Tai nghe, phím cơ, giày sneaker hoặc một chuyến đi chơi ngắn', mean: 2005, std: 4.2, soul: 21, clue: 'mê gear công nghệ / sneaker' },
+            { id: 'skin', label: 'Skin game, đồ decor góc bàn, phụ kiện điện thoại hoặc đồ ăn vặt', mean: 2009, std: 3.5, soul: 16, clue: 'vui nhất khi sắm skin / đồ decor' }
+          ]
+        },
+        {
+          id: 'q_unknown_call',
+          tier: 2,
+          text: 'Thấy một số điện thoại lạ gọi tới, phản xạ đầu tiên của bạn là gì?',
+          hint: 'Chọn hành động xảy ra trong 5 giây đầu.',
+          weight: 0.65,
+          isSoul: true,
+          options: [
+            { id: 'pickup', label: 'Nghe ngay vì sợ có việc gấp hoặc công việc liên hệ', mean: 1992, std: 6.5, soul: 35, clue: 'nghe số lạ ngay không ngần ngại' },
+            { id: 'shipper', label: 'Nhìn màn hình mấy giây đoán xem có phải shipper không rồi mới nghe', mean: 2000, std: 5.5, soul: 26, clue: 'luôn nghi số lạ là shipper' },
+            { id: 'lookup', label: 'Để chuông reo hết rồi copy số tra Zalo/Google xem là ai', mean: 2006, std: 4.5, soul: 20, clue: 'tra số lạ trên Zalo trước khi nghe' },
+            { id: 'reject', label: 'Cực ngại nghe điện thoại, chỉ muốn bên kia nhắn tin cho xong', mean: 2008, std: 4.2, soul: 18, clue: 'ngại nghe điện thoại, chỉ thích nhắn tin' }
+          ]
+        }
+      ];
+
+      const HEARING_LEVELS = [
+        { id: '17000', hz: 17000, label: '17.0 kHz', desc: 'Siêu cao — thường rõ nhất ở dưới 22 tuổi', mean: 2008, std: 4.5 },
+        { id: '15500', hz: 15500, label: '15.5 kHz', desc: 'Rất cao — phổ biến ở độ tuổi 18–27', mean: 2003, std: 5.0 },
+        { id: '14000', hz: 14000, label: '14.0 kHz', desc: 'Cao — rõ ở độ tuổi 25–34', mean: 1996, std: 5.5 },
+        { id: '12500', hz: 12500, label: '12.5 kHz', desc: 'Trung cao — rõ ở độ tuổi 32–42', mean: 1989, std: 6.0 },
+        { id: '10500', hz: 10500, label: '≤ 10.5 kHz', desc: 'Ngưỡng nghe phổ thông / loa nén mạnh', mean: 1983, std: 7.0 }
+      ];
+
+      const ALL_STANDARD_QUESTIONS = [...ROUND1_QUESTIONS, ...ROUND2_POOL];
+
+      // =========================================================================
+      // TRẠNG THÁI ỨNG DỤNG
+      // =========================================================================
+      const state = {
+        view: 'home',
+        sessions: [],
+        learnedMap: {}, // { "qId::optId": { mean, std, count } }
+        firebaseUrl: DEFAULT_FIREBASE_URL,
+        syncMode: 'local', // 'local' | 'firebase'
+        soundEnabled: false,
+        stepIndex: 0, // 0..11 (4 Round1 + 6 Adaptive + 1 Hearing + 1 Reaction)
+        plan: [], // Array of { type: 'mcq' | 'hearing' | 'reaction', question?: obj }
+        answers: [], // Array of { qId, optId, label, clue, mean, std, weight, soul?, meta? }
+        lastResult: null,
+        verifiedCurrent: false,
+        // Reaction test runtime
+        reactionTrials: [],
+        reactionStatus: 'idle', // idle | waiting | ready | early | done
+        reactionTimer: null,
+        reactionStartMs: 0
+      };
+
+      // =========================================================================
+      // AUDIO ENGINE (Web Audio API — 0 KB, tự tắt nhạc nền khi test thính lực)
+      // =========================================================================
+      const audio = {
+        ctx: null,
+        ambientTimer: null,
+        ambientGain: null,
+        ambientPausedForHearing: false,
+        hearingOsc: null,
+        hearingGain: null,
+        hearingTimeout: null,
+        chordStep: 0,
+
+        ensureCtx() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+
+        playClick(pitch = 520) {
+          if (!state.soundEnabled) return;
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(pitch, now);
+          osc.frequency.exponentialRampToValueAtTime(pitch * 0.55, now + 0.045);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.05);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.055);
+        },
+
+        playChime() {
+          if (!state.soundEnabled) return;
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, i) => {
+            const now = ctx.currentTime + i * 0.075;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.05, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.48);
+          });
+        },
+
+        startAmbient() {
+          if (!state.soundEnabled || this.ambientPausedForHearing) return;
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          if (this.ambientTimer) return;
+
+          const chords = [
+            [220.0, 261.63, 329.63], // Am
+            [174.61, 220.0, 261.63], // F
+            [196.0, 246.94, 293.66], // G
+            [164.81, 196.0, 246.94]  // Em
+          ];
+
+          const playPad = () => {
+            if (!state.soundEnabled || this.ambientPausedForHearing) return;
+            const c = chords[this.chordStep % chords.length];
+            this.chordStep++;
+            const now = ctx.currentTime;
+            c.forEach((freq) => {
+              const osc = ctx.createOscillator();
+              const filter = ctx.createBiquadFilter();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              filter.type = 'lowpass';
+              filter.frequency.setValueAtTime(620, now);
+              gain.gain.setValueAtTime(0.0005, now);
+              gain.gain.linearRampToValueAtTime(0.014, now + 1.2);
+              gain.gain.linearRampToValueAtTime(0.0005, now + 3.7);
+              osc.connect(filter);
+              filter.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + 3.8);
+            });
+          };
+
+          playPad();
+          this.ambientTimer = setInterval(playPad, 3600);
+        },
+
+        stopAmbient() {
+          if (this.ambientTimer) {
+            clearInterval(this.ambientTimer);
+            this.ambientTimer = null;
+          }
+        },
+
+        pauseAmbientForHearing(pause) {
+          this.ambientPausedForHearing = pause;
+          if (pause) {
+            this.stopAmbient();
+          } else if (state.soundEnabled) {
+            this.startAmbient();
+          }
+        },
+
+        stopTone() {
+          if (this.hearingTimeout) {
+            clearTimeout(this.hearingTimeout);
+            this.hearingTimeout = null;
+          }
+          if (this.hearingOsc) {
+            try { this.hearingOsc.stop(); } catch (_) {}
+            this.hearingOsc.disconnect();
+            this.hearingOsc = null;
+          }
+          if (this.hearingGain) {
+            this.hearingGain.disconnect();
+            this.hearingGain = null;
+          }
+          document.querySelectorAll('.freq-row.playing').forEach((el) => el.classList.remove('playing'));
+          const wave = document.getElementById('waveWrap');
+          if (wave) wave.classList.remove('playing');
+        },
+
+        playHearingTone(hz, rowEl) {
+          this.stopTone();
+          const ctx = this.ensureCtx();
+          if (!ctx) {
+            showToast('Trình duyệt không hỗ trợ phát sóng âm.');
+            return;
+          }
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(hz, now);
+          gain.gain.setValueAtTime(0.0005, now);
+          gain.gain.linearRampToValueAtTime(0.14, now + 0.08);
+          gain.gain.setValueAtTime(0.14, now + 1.9);
+          gain.gain.linearRampToValueAtTime(0.0005, now + 2.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 2.25);
+
+          this.hearingOsc = osc;
+          this.hearingGain = gain;
+          if (rowEl) rowEl.classList.add('playing');
+          const wave = document.getElementById('waveWrap');
+          if (wave) wave.classList.add('playing');
+
+          this.hearingTimeout = setTimeout(() => {
+            this.stopTone();
+          }, 2250);
+        }
+      };
+
+      // =========================================================================
+      // LƯU TRỮ & ĐỒNG BỘ FIREBASE (REST API) + LOCALSTORAGE FALLBACK
+      // =========================================================================
+      function safeGetStorage(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
+      }
+      function safeSetStorage(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
+      }
+      function safeRemoveStorage(key) {
+        try { localStorage.removeItem(key); } catch (_) {}
+      }
+
+      function normalizeFirebaseUrl(raw) {
+        if (!raw) return '';
+        let u = raw.trim().replace(/\/+$/, '');
+        if (!u.startsWith('https://')) return '';
+        return u;
+      }
+
+      function loadLocalSessions() {
+        const raw = safeGetStorage(STORAGE_SESSIONS_KEY);
+        if (!raw) return [];
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveLocalSessions(list) {
+        safeSetStorage(STORAGE_SESSIONS_KEY, JSON.stringify(list.slice(-300)));
+      }
+
+      async function syncFromFirebase() {
+        const url = state.firebaseUrl;
+        if (!url) {
+          state.syncMode = 'local';
+          state.sessions = loadLocalSessions();
+          rebuildLearnedWeights();
+          updateAllStatsUI();
+          return { ok: true, mode: 'local', count: state.sessions.length };
+        }
+        try {
+          const res = await fetch(`${url}/sessions.json`, { method: 'GET' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const remoteList = data && typeof data === 'object' ? Object.values(data) : [];
+          remoteList.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+          state.sessions = remoteList;
+          state.syncMode = 'firebase';
+          saveLocalSessions(remoteList);
+          rebuildLearnedWeights();
+          updateAllStatsUI();
+          return { ok: true, mode: 'firebase', count: remoteList.length };
+        } catch (err) {
+          state.syncMode = 'local';
+          state.sessions = loadLocalSessions();
+          rebuildLearnedWeights();
+          updateAllStatsUI();
+          return { ok: false, mode: 'local', error: err.message };
+        }
+      }
+
+      async function pushSession(sessionObj) {
+        state.sessions.push(sessionObj);
+        saveLocalSessions(state.sessions);
+        rebuildLearnedWeights();
+        updateAllStatsUI();
+
+        if (!state.firebaseUrl) return { synced: false };
+        try {
+          const res = await fetch(`${state.firebaseUrl}/sessions.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(sessionObj)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          state.syncMode = 'firebase';
+          updateAllStatsUI();
+          return { synced: true };
+        } catch (_) {
+          return { synced: false };
+        }
+      }
+
+      // =========================================================================
+      // THUẬT TOÁN TỰ HỌC & DỰ ĐOÁN XÁC SUẤT (BAYESIAN + HUBER CLAMPING)
+      // =========================================================================
+      function rebuildLearnedWeights() {
+        // Thu thập các mẫu hợp lệ (không phải outlier) theo từng "qId::optId"
+        const buckets = {};
+        for (const s of state.sessions) {
+          if (s.outlier || typeof s.realYear !== 'number' || !Array.isArray(s.picks)) continue;
+          for (const p of s.picks) {
+            const key = `${p.qId}::${p.optId}`;
+            if (!buckets[key]) buckets[key] = [];
+            buckets[key].push(s.realYear);
+          }
+        }
+
+        const map = {};
+        for (const q of ALL_STANDARD_QUESTIONS) {
+          for (const opt of q.options) {
+            const key = `${q.id}::${opt.id}`;
+            const samples = buckets[key] || [];
+            if (samples.length === 0) {
+              map[key] = { mean: opt.mean, std: opt.std, weightBoost: 1, count: 0 };
+            } else {
+              // Kết hợp prior (quán tính PRIOR_INERTIA) với dữ liệu thật
+              const n = samples.length;
+              const sum = samples.reduce((a, b) => a + b, 0);
+              const mean = (opt.mean * PRIOR_INERTIA + sum) / (PRIOR_INERTIA + n);
+              const sqDiff = samples.reduce((acc, y) => acc + Math.pow(y - mean, 2), 0);
+              const priorVar = opt.std * opt.std;
+              const variance = (priorVar * PRIOR_INERTIA + sqDiff) / (PRIOR_INERTIA + n);
+              const std = Math.max(1.8, Math.min(8.5, Math.sqrt(variance)));
+              // Tự tăng trọng số nếu độ phân tán thực tế hẹp hơn prior
+              const weightBoost = Math.max(0.65, Math.min(1.45, opt.std / std));
+              map[key] = { mean, std, weightBoost, count: n };
+            }
+          }
+        }
+        state.learnedMap = map;
+      }
+
+      function getOptionParams(qId, opt) {
+        const key = `${qId}::${opt.id}`;
+        const learned = state.learnedMap[key];
+        if (learned) {
+          return {
+            mean: learned.mean,
+            std: learned.std,
+            weightBoost: learned.weightBoost
+          };
+        }
+        return { mean: opt.mean, std: opt.std, weightBoost: 1 };
+      }
+
+      function computePosterior(answers) {
+        const years = [];
+        for (let y = MIN_YEAR; y <= MAX_YEAR; y++) years.push(y);
+
+        // Prior nhẹ ưu tiên nhẹ dải phổ biến 1984-2013
+        const logScores = years.map((y) => {
+          const distFromCenter = (y - 2001) / 14;
+          return -0.12 * distFromCenter * distFromCenter;
+        });
+
+        for (const ans of answers) {
+          if (!ans || ans.skipped) continue;
+          const w = (ans.weight || 1) * (ans.weightBoost || 1);
+          const mean = ans.mean;
+          const std = Math.max(1.8, ans.std || 4.0);
+          for (let i = 0; i < years.length; i++) {
+            const z = Math.abs(years[i] - mean) / std;
+            // Huber-style clamp ở z=2.5 để 1 câu lạc quẻ không kéo hỏng toàn bài
+            const clampedZ = Math.min(z, 2.5);
+            logScores[i] += -0.5 * w * (clampedZ * clampedZ);
+          }
+        }
+
+        const maxLog = Math.max(...logScores);
+        const probs = logScores.map((ls) => Math.exp(ls - maxLog));
+        const sumP = probs.reduce((a, b) => a + b, 0) || 1;
+        const norm = probs.map((p) => p / sumP);
+
+        let expectedYear = 0;
+        let peakIdx = 0;
+        for (let i = 0; i < years.length; i++) {
+          expectedYear += years[i] * norm[i];
+          if (norm[i] > norm[peakIdx]) peakIdx = i;
+        }
+
+        // Kết hợp nhẹ đỉnh phân bố & kỳ vọng để ra năm sinh sắc nét nhất
+        const blendedYear = Math.round(expectedYear * 0.65 + years[peakIdx] * 0.35);
+
+        // Độ tự tin = xác suất tích lũy trong khung ±2 năm quanh blendedYear
+        let massNear = 0;
+        for (let i = 0; i < years.length; i++) {
+          if (Math.abs(years[i] - blendedYear) <= 2) massNear += norm[i];
+        }
+        const confidence = Math.min(96, Math.max(42, Math.round(massNear * 100)));
+
+        // Tính tuổi tâm hồn từ các câu lối sống (fallback về tuổi dự đoán nếu chưa có)
+        const soulAnswers = answers.filter((a) => typeof a.soul === 'number');
+        const predictedAge = CURRENT_YEAR - blendedYear;
+        let soulAge = predictedAge;
+        if (soulAnswers.length > 0) {
+          const avgSoul = soulAnswers.reduce((acc, a) => acc + a.soul, 0) / soulAnswers.length;
+          soulAge = Math.round(avgSoul * 0.72 + predictedAge * 0.28);
+        }
+
+        return {
+          predictedYear: blendedYear,
+          predictedAge,
+          confidence,
+          soulAge,
+          minBand: blendedYear - 2,
+          maxBand: blendedYear + 2
+        };
+      }
+
+      // Chọn câu tiếp theo cho Vòng 2 (tối ưu phân tách trong vùng năm sinh hiện tại)
+      function pickNextAdaptiveQuestion(usedIds) {
+        const post = computePosterior(state.answers);
+        const targetYear = post.predictedYear;
+        const candidates = ROUND2_POOL.filter((q) => !usedIds.has(q.id));
+        if (candidates.length === 0) return null;
+
+        let best = candidates[0];
+        let bestScore = -Infinity;
+
+        for (const q of candidates) {
+          // Ưu tiên câu có các đáp án bao quanh targetYear và phân tách sát
+          const means = q.options.map((o) => getOptionParams(q.id, o).mean);
+          const minM = Math.min(...means);
+          const maxM = Math.max(...means);
+          const coversTarget = targetYear >= minM - 2 && targetYear <= maxM + 2 ? 2.5 : 0;
+
+          // Đếm số đáp án nằm gần targetYear ± 5 năm
+          const nearbyCount = means.filter((m) => Math.abs(m - targetYear) <= 5.5).length;
+
+          // Đảm bảo có ít nhất 2 câu lối sống (isSoul) trong 6 câu vòng 2 để đo Tuổi tâm hồn
+          const soulAsked = state.answers.filter((a) => a.isSoul).length;
+          const soulBonus = q.isSoul && soulAsked < 2 ? 1.8 : 0;
+
+          const score = coversTarget + nearbyCount * 1.15 + q.weight + soulBonus;
+          if (score > bestScore) {
+            bestScore = score;
+            best = q;
+          }
+        }
+        return best;
+      }
+
+      // =========================================================================
+      // ĐIỀU HƯỚNG & HIỂN THỊ GIAO DIỆN
+      // =========================================================================
+      const views = {
+        home: document.getElementById('viewHome'),
+        quiz: document.getElementById('viewQuiz'),
+        analyze: document.getElementById('viewAnalyze'),
+        result: document.getElementById('viewResult')
+      };
+
+      function switchView(name) {
+        audio.stopTone();
+        if (name !== 'quiz') {
+          audio.pauseAmbientForHearing(false);
+          clearReactionTimer();
+        }
+        state.view = name;
+        Object.keys(views).forEach((k) => {
+          views[k].classList.toggle('active', k === name);
+        });
+        const prog = document.getElementById('progressFill');
+        if (name === 'home') prog.style.width = '0%';
+        if (name === 'analyze' || name === 'result') prog.style.width = '100%';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function startQuiz() {
+        audio.playClick(580);
+        if (state.soundEnabled) audio.startAmbient();
+        state.stepIndex = 0;
+        state.answers = [];
+        state.verifiedCurrent = false;
+        state.lastResult = null;
+        // Khởi tạo 4 câu Vòng 1 trước; Vòng 2 sẽ chọn thích ứng dần
+        state.plan = ROUND1_QUESTIONS.map((q) => ({ type: 'mcq', question: q }));
+        switchView('quiz');
+        renderCurrentStep();
+      }
+
+      function ensurePlanForStep(idx) {
+        // Tổng 12 bước: 0..3 (Vòng 1), 4..9 (6 câu Vòng 2 thích ứng), 10 (Hearing), 11 (Reaction)
+        if (state.plan[idx]) return state.plan[idx];
+        if (idx >= 4 && idx <= 9) {
+          const used = new Set(state.plan.filter((p) => p.question).map((p) => p.question.id));
+          const nextQ = pickNextAdaptiveQuestion(used);
+          if (nextQ) {
+            state.plan[idx] = { type: 'mcq', question: nextQ };
+            return state.plan[idx];
+          }
+        }
+        if (idx === 10) {
+          state.plan[idx] = { type: 'hearing' };
+          return state.plan[idx];
+        }
+        if (idx === 11) {
+          state.plan[idx] = { type: 'reaction' };
+          return state.plan[idx];
+        }
+        return null;
+      }
+
+      function renderCurrentStep() {
+        audio.stopTone();
+        clearReactionTimer();
+
+        const item = ensurePlanForStep(state.stepIndex);
+        if (!item) {
+          runAnalyzeAndShowResult();
+          return;
+        }
+
+        const totalSteps = 12;
+        const pct = Math.round(((state.stepIndex + 0.5) / totalSteps) * 100);
+        document.getElementById('progressFill').style.width = `${pct}%`;
+        document.getElementById('quizStep').textContent = `CÂU ${String(state.stepIndex + 1).padStart(2, '0')} / ${totalSteps}`;
+
+        const phaseEl = document.getElementById('quizPhase');
+        if (state.stepIndex < 4) {
+          phaseEl.textContent = 'Vòng 1 · Khoanh vùng';
+          phaseEl.classList.remove('adaptive');
+        } else if (state.stepIndex < 10) {
+          phaseEl.textContent = 'Vòng 2 · Tỉa sát thích ứng';
+          phaseEl.classList.add('adaptive');
+        } else {
+          phaseEl.textContent = 'Đo sinh học · Kiểm tra chéo';
+          phaseEl.classList.add('adaptive');
+        }
+
+        document.getElementById('btnBack').style.visibility = state.stepIndex > 0 ? 'visible' : 'hidden';
+
+        // Gợi ý nhẹ độ thu hẹp ở góc dưới (không lộ đáp án)
+        const hintEl = document.getElementById('liveRangeHint');
+        if (state.answers.length >= 4) {
+          const post = computePosterior(state.answers);
+          hintEl.textContent = `Độ hội tụ: ${post.confidence}%`;
+        } else {
+          hintEl.textContent = '';
+        }
+
+        // Tắt nhạc nền tự động khi vào câu thính lực
+        audio.pauseAmbientForHearing(item.type === 'hearing');
+
+        const container = document.getElementById('questionContainer');
+        container.innerHTML = '';
+
+        if (item.type === 'mcq') {
+          renderMcq(item.question, container);
+        } else if (item.type === 'hearing') {
+          renderHearingStep(container);
+        } else if (item.type === 'reaction') {
+          renderReactionStep(container);
+        }
+      }
+
+      function renderMcq(q, container) {
+        document.getElementById('questionText').textContent = q.text;
+        document.getElementById('questionHint').textContent = q.hint || '';
+
+        const list = document.createElement('div');
+        list.className = 'options-list';
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-card';
+          const prevAns = state.answers[state.stepIndex];
+          if (prevAns && prevAns.optId === opt.id) btn.classList.add('selected');
+
+          btn.innerHTML = `
+            <span class="option-key">${letters[i] || i + 1}</span>
+            <span class="option-body">${opt.label}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            audio.playClick(540);
+            btn.classList.add('selected');
+            const params = getOptionParams(q.id, opt);
+            state.answers[state.stepIndex] = {
+              qId: q.id,
+              optId: opt.id,
+              label: opt.label,
+              clue: opt.clue,
+              mean: params.mean,
+              std: params.std,
+              weight: q.weight,
+              weightBoost: params.weightBoost,
+              isSoul: !!q.isSoul,
+              soul: opt.soul
+            };
+            // Nếu quay lại sửa câu ở Vòng 1, xóa phần plan Vòng 2 phía sau để chọn lại thích ứng
+            if (state.stepIndex < 4) {
+              state.plan = state.plan.slice(0, 4);
+              state.answers = state.answers.slice(0, state.stepIndex + 1);
+            }
+            setTimeout(() => {
+              state.stepIndex++;
+              renderCurrentStep();
+            }, 130);
+          });
+
+          list.appendChild(btn);
+        });
+
+        container.appendChild(list);
+      }
+
+      function renderHearingStep(container) {
+        document.getElementById('questionText').textContent = 'Test thính lực: Tần số cao nhất bạn nghe thấy rõ là mức nào?';
+        document.getElementById('questionHint').textContent = 'Nhạc nền đã tự ngắt. Hãy bấm "Nghe thử" từng mức từ trên xuống (để âm lượng vừa phải), rồi chọn mức cao nhất bạn nghe rõ tiếng "tít".';
+
+        const panel = document.createElement('div');
+        panel.className = 'hearing-panel';
+
+        const waveHtml = Array.from({ length: 16 }, (_, i) =>
+          `<span class="wave-bar" style="animation-delay:${(i % 5) * 0.09}s"></span>`
+        ).join('');
+
+        panel.innerHTML = `
+          <div class="wave-bar-wrap" id="waveWrap">${waveHtml}</div>
+          <div class="freq-grid" id="freqGrid"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:12px; color:var(--ink-muted);">Đang ở chỗ ồn hoặc không mở loa?</span>
+            <button class="btn-ghost" id="btnSkipHearing" type="button">Bỏ qua câu này →</button>
+          </div>
+        `;
+
+        container.appendChild(panel);
+
+        const grid = panel.querySelector('#freqGrid');
+        HEARING_LEVELS.forEach((lvl) => {
+          const row = document.createElement('div');
+          row.className = 'freq-row';
+          row.innerHTML = `
+            <div class="freq-info">
+              <span class="freq-hz">${lvl.label}</span>
+              <span class="freq-desc">${lvl.desc}</span>
+            </div>
+            <div class="freq-actions">
+              <button class="mini-btn" type="button" data-play="${lvl.hz}">Nghe thử</button>
+              <button class="mini-btn pick" type="button" data-pick="${lvl.id}">Nghe rõ</button>
+            </div>
+          `;
+
+          row.querySelector('[data-play]').addEventListener('click', () => {
+            audio.playHearingTone(lvl.hz, row);
+          });
+
+          row.querySelector('[data-pick]').addEventListener('click', () => {
+            audio.stopTone();
+            audio.playClick(600);
+            state.answers[state.stepIndex] = {
+              qId: 'q_hearing',
+              optId: lvl.id,
+              label: lvl.label,
+              clue: `nghe rõ ngưỡng ${lvl.label}`,
+              mean: lvl.mean,
+              std: lvl.std,
+              weight: 0.55, // Trọng số vừa phải vì phụ thuộc loa/tai nghe
+              weightBoost: 1,
+              meta: { hz: lvl.label }
+            };
+            state.stepIndex++;
+            renderCurrentStep();
+          });
+
+          grid.appendChild(row);
+        });
+
+        panel.querySelector('#btnSkipHearing').addEventListener('click', () => {
+          audio.stopTone();
+          state.answers[state.stepIndex] = { qId: 'q_hearing', optId: 'skip', skipped: true };
+          state.stepIndex++;
+          renderCurrentStep();
+        });
+      }
+
+      function clearReactionTimer() {
+        if (state.reactionTimer) {
+          clearTimeout(state.reactionTimer);
+          state.reactionTimer = null;
+        }
+      }
+
+      function renderReactionStep(container) {
+        document.getElementById('questionText').textContent = 'Câu cuối: Kiểm tra tốc độ phản xạ (3 lượt)';
+        document.getElementById('questionHint').textContent = 'Chạm vào khung bên dưới để bắt đầu. Khi khung chuyển sang màu XANH LÁ, hãy bấm nhanh nhất có thể.';
+
+        state.reactionTrials = [];
+        state.reactionStatus = 'idle';
+
+        const wrap = document.createElement('div');
+        wrap.innerHTML = `
+          <div class="reaction-box" id="reactionBox" role="button" tabindex="0">
+            <div class="reaction-title" id="reactionTitle">Chạm để bắt đầu lượt 1/3</div>
+            <div class="reaction-sub" id="reactionSub">Chờ màu xanh lá xuất hiện rồi bấm ngay</div>
+          </div>
+          <div class="reaction-chips" id="reactionChips">
+            <span class="chip" id="rChip0">Lượt 1: —</span>
+            <span class="chip" id="rChip1">Lượt 2: —</span>
+            <span class="chip" id="rChip2">Lượt 3: —</span>
+          </div>
+          <div style="text-align:right; margin-top:10px;">
+            <button class="btn-ghost" id="btnSkipReaction" type="button">Bỏ qua & xem kết quả →</button>
+          </div>
+        `;
+        container.appendChild(wrap);
+
+        const box = wrap.querySelector('#reactionBox');
+        const title = wrap.querySelector('#reactionTitle');
+        const sub = wrap.querySelector('#reactionSub');
+
+        function startWaiting() {
+          clearReactionTimer();
+          state.reactionStatus = 'waiting';
+          box.className = 'reaction-box waiting';
+          title.textContent = 'Đợi màu xanh lá...';
+          sub.textContent = 'Đừng bấm sớm nhé';
+          const delay = 1100 + Math.random() * 1900;
+          state.reactionTimer = setTimeout(() => {
+            state.reactionStatus = 'ready';
+            state.reactionStartMs = performance.now();
+            box.className = 'reaction-box ready';
+            title.textContent = 'BẤM NGAY!';
+            sub.textContent = 'Chạm ngay lập tức';
+          }, delay);
+        }
+
+        function handleTap() {
+          if (state.reactionStatus === 'idle' || state.reactionStatus === 'early') {
+            startWaiting();
+            return;
+          }
+          if (state.reactionStatus === 'waiting') {
+            clearReactionTimer();
+            state.reactionStatus = 'early';
+            box.className = 'reaction-box early';
+            title.textContent = 'Bấm hơi sớm rồi!';
+            sub.textContent = 'Chạm lại để thử lại lượt này';
+            audio.playClick(300);
+            return;
+          }
+          if (state.reactionStatus === 'ready') {
+            const ms = Math.max(120, Math.round(performance.now() - state.reactionStartMs));
+            audio.playClick(720);
+            const idx = state.reactionTrials.length;
+            state.reactionTrials.push(ms);
+            const chip = document.getElementById(`rChip${idx}`);
+            if (chip) {
+              chip.textContent = `Lượt ${idx + 1}: ${ms} ms`;
+              chip.classList.add('done');
+            }
+
+            if (state.reactionTrials.length < 3) {
+              state.reactionStatus = 'idle';
+              box.className = 'reaction-box';
+              title.textContent = `${ms} ms`;
+              sub.textContent = `Chạm tiếp để chạy lượt ${state.reactionTrials.length + 1}/3`;
+            } else {
+              state.reactionStatus = 'done';
+              const sorted = [...state.reactionTrials].sort((a, b) => a - b);
+              const median = sorted[1];
+              box.className = 'reaction-box';
+              title.textContent = `Trung vị: ${median} ms`;
+              sub.textContent = 'Đang tổng hợp kết quả...';
+
+              // Quy đổi nhẹ sang phân bố năm sinh (trọng số thấp làm kiểm tra chéo)
+              let rMean = 2003, rStd = 6.5;
+              if (median < 235) { rMean = 2007; rStd = 5.5; }
+              else if (median < 285) { rMean = 2002; rStd = 6.0; }
+              else if (median < 340) { rMean = 1995; rStd = 6.5; }
+              else { rMean = 1988; rStd = 7.5; }
+
+              state.answers[state.stepIndex] = {
+                qId: 'q_reaction',
+                optId: `ms_${Math.round(median / 50) * 50}`,
+                label: `${median} ms`,
+                clue: `phản xạ ${median}ms`,
+                mean: rMean,
+                std: rStd,
+                weight: 0.4,
+                weightBoost: 1,
+                meta: { ms: median }
+              };
+
+              setTimeout(() => {
+                state.stepIndex++;
+                runAnalyzeAndShowResult();
+              }, 550);
+            }
+          }
+        }
+
+        box.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          handleTap();
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.code === 'Space' || e.code === 'Enter') {
+            e.preventDefault();
+            handleTap();
+          }
+        });
+
+        wrap.querySelector('#btnSkipReaction').addEventListener('click', () => {
+          clearReactionTimer();
+          state.answers[state.stepIndex] = { qId: 'q_reaction', optId: 'skip', skipped: true };
+          runAnalyzeAndShowResult();
+        });
+      }
+
+      // =========================================================================
+      // PHÂN TÍCH & KẾT QUẢ
+      // =========================================================================
+      function buildReadingText(res) {
+        const valid = state.answers.filter((a) => a && !a.skipped && a.clue);
+        const topClues = [...valid].sort((a, b) => (b.weight || 0) - (a.weight || 0)).slice(0, 3);
+        const c1 = topClues[0] ? topClues[0].clue : 'các mốc ký ức bạn chọn';
+        const c2 = topClues[1] ? topClues[1].clue : 'thói quen dùng mạng';
+
+        const diff = res.soulAge - res.predictedAge;
+        let vibe = '';
+        if (diff >= 5) {
+          vibe = `Giấy tờ còn khá trẻ (${res.predictedAge} tuổi) nhưng nhịp sống và gu mua sắm đã mang tâm hồn khoảng ${res.soulAge} tuổi — kiểu người thích sự yên ổn sớm hơn bạn cùng lứa.`;
+        } else if (diff <= -4) {
+          vibe = `Niên đại chỉ về quanh ${res.predictedYear}, nhưng năng lượng sinh hoạt và độ bắt nhịp vẫn trẻ trung như tầm ${res.soulAge} tuổi.`;
+        } else {
+          vibe = `Tuổi thực (${res.predictedAge}) và tuổi tâm hồn (${res.soulAge}) khớp nhau khá sát — chứng tỏ bạn sống đúng nhịp của thế hệ mình.`;
+        }
+
+        return `Dấu vết rõ nhất lộ ra từ việc bạn ${c1} và ${c2}. ${vibe}`;
+      }
+
+      function runAnalyzeAndShowResult() {
+        switchView('analyze');
+        const res = computePosterior(state.answers);
+        state.lastResult = res;
+
+        const counterEl = document.getElementById('analyzeCounter');
+        const logEl = document.getElementById('analyzeLog');
+        const steps = [
+          'Đọc 4 tín hiệu khoanh vùng...',
+          'Tỉa sát 6 mốc văn hóa & thói quen...',
+          'Loại nhiễu câu lạc quẻ (Huber clamp)...',
+          'Chốt năm sinh có xác suất cao nhất...'
+        ];
+
+        let tick = 0;
+        const interval = setInterval(() => {
+          tick++;
+          const jitterYear = res.predictedYear + Math.round((Math.random() - 0.5) * 14);
+          counterEl.textContent = String(Math.min(MAX_YEAR, Math.max(MIN_YEAR, jitterYear)));
+          logEl.textContent = steps[Math.min(steps.length - 1, Math.floor(tick / 3))];
+          if (tick % 3 === 0) audio.playClick(460 + tick * 20);
+          if (tick >= 12) {
+            clearInterval(interval);
+            counterEl.textContent = String(res.predictedYear);
+            audio.playChime();
+            showResultScreen(res);
+          }
+        }, 85);
+      }
+
+      function showResultScreen(res) {
+        switchView('result');
+        document.getElementById('resAge').textContent = String(res.predictedAge);
+        document.getElementById('resYearBadge').textContent = `Ước tính sinh năm ${res.predictedYear}`;
+        document.getElementById('resConf').textContent = `${res.confidence}%`;
+        document.getElementById('resSoul').textContent = `${res.soulAge} tuổi`;
+
+        const hearingAns = state.answers.find((a) => a && a.qId === 'q_hearing' && !a.skipped);
+        const reactAns = state.answers.find((a) => a && a.qId === 'q_reaction' && !a.skipped);
+        const bioParts = [];
+        if (hearingAns && hearingAns.meta) bioParts.push(hearingAns.meta.hz);
+        if (reactAns && reactAns.meta) bioParts.push(`${reactAns.meta.ms}ms`);
+        document.getElementById('resBio').textContent = bioParts.length ? bioParts.join(' · ') : 'Đã bỏ qua';
+
+        const reading = buildReadingText(res);
+        res.reading = reading;
+        document.getElementById('resReading').textContent = reading;
+
+        const cluesEl = document.getElementById('resClues');
+        cluesEl.innerHTML = '';
+        state.answers
+          .filter((a) => a && !a.skipped && a.clue)
+          .slice(0, 5)
+          .forEach((a) => {
+            const span = document.createElement('span');
+            span.className = 'clue-tag';
+            span.textContent = a.clue;
+            cluesEl.appendChild(span);
+          });
+
+        // Reset verify UI
+        state.verifiedCurrent = false;
+        const input = document.getElementById('realAgeInput');
+        input.value = '';
+        input.disabled = false;
+        document.getElementById('btnExactHit').disabled = false;
+        document.getElementById('btnSubmitRealAge').disabled = false;
+        const fb = document.getElementById('verifyFeedback');
+        fb.className = 'verify-feedback';
+        fb.textContent = '';
+      }
+
+      async function handleVerifyRealAge(realAge) {
+        if (state.verifiedCurrent || !state.lastResult) return;
+        const fb = document.getElementById('verifyFeedback');
+
+        if (!Number.isFinite(realAge) || realAge < 8 || realAge > 80) {
+          fb.className = 'verify-feedback show warn';
+          fb.textContent = 'Nhập tuổi thật trong khoảng 8 đến 80 tuổi nhé.';
+          return;
+        }
+
+        const predAge = state.lastResult.predictedAge;
+        const diff = Math.abs(realAge - predAge);
+        const realYear = CURRENT_YEAR - realAge;
+        // Chống troll: nếu lệch quá 15 tuổi khi mô hình đang khá tự tin -> vẫn lưu thống kê nhưng gắn cờ outlier
+        const isOutlier = diff > 15 && state.lastResult.confidence >= 60;
+
+        const picks = state.answers
+          .filter((a) => a && !a.skipped && a.qId && a.optId && a.qId !== 'q_hearing' && a.qId !== 'q_reaction')
+          .map((a) => ({ qId: a.qId, optId: a.optId }));
+
+        const sessionObj = {
+          ts: Date.now(),
+          predAge,
+          realAge,
+          realYear,
+          diff,
+          conf: state.lastResult.confidence,
+          outlier: isOutlier,
+          picks
+        };
+
+        state.verifiedCurrent = true;
+        document.getElementById('realAgeInput').disabled = true;
+        document.getElementById('btnExactHit').disabled = true;
+        document.getElementById('btnSubmitRealAge').disabled = true;
+
+        const res = await pushSession(sessionObj);
+        audio.playClick(660);
+
+        if (isOutlier) {
+          fb.className = 'verify-feedback show warn';
+          fb.textContent = `Đã ghi nhận lệch ${diff} tuổi. Vì độ lệch quá lớn (>15 năm), bộ lọc ngoại lai tự động bỏ qua mẫu này khỏi trọng số học để tránh nhiễu.`;
+        } else {
+          const syncNote = res.synced ? 'Đã đồng bộ lên nhóm Firebase.' : 'Đã lưu & cập nhật trọng số cục bộ.';
+          const diffText = diff === 0 ? 'Trúng phóc (lệch 0 tuổi)!' : `Lệch ${diff} tuổi (bạn ${realAge}, đoán ${predAge}).`;
+          fb.className = 'verify-feedback show ok';
+          fb.textContent = `${diffText} Hệ thống đã tự học lại trọng số. ${syncNote}`;
+        }
+      }
+
+      // =========================================================================
+      // XUẤT ẢNH THẺ KẾT QUẢ (CANVAS 1080x1350)
+      // =========================================================================
+      function downloadResultCard() {
+        if (!state.lastResult) return;
+        const res = state.lastResult;
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1350;
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#F7F5F0';
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        // Outer editorial frame
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#E3DFD6';
+        ctx.lineWidth = 3;
+        roundRect(ctx, 72, 72, 936, 1206, 32);
+        ctx.fill();
+        ctx.stroke();
+
+        // Header
+        ctx.fillStyle = '#1A1A1A';
+        ctx.font = '700 32px "Be Vietnam Pro", sans-serif';
+        ctx.fillText('NIÊN ĐẠI.', 132, 166);
+
+        ctx.fillStyle = '#D9532F';
+        ctx.font = '600 24px "JetBrains Mono", monospace';
+        ctx.fillText(`HỒ SƠ ĐO TUỔI · ${CURRENT_YEAR}`, 132, 212);
+
+        // Divider
+        ctx.strokeStyle = '#E3DFD6';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(132, 248);
+        ctx.lineTo(948, 248);
+        ctx.stroke();
+
+        // Big Age
+        ctx.fillStyle = '#D9532F';
+        ctx.font = '700 180px "JetBrains Mono", monospace';
+        ctx.fillText(String(res.predictedAge), 132, 460);
+
+        ctx.fillStyle = '#1A1A1A';
+        ctx.font = '600 44px "Be Vietnam Pro", sans-serif';
+        const ageWidth = ctx.measureText(String(res.predictedAge)).width;
+        ctx.fillText('tuổi', 132 + Math.min(ageWidth * 3.2, 245), 460);
+
+        // Birth year pill
+        ctx.fillStyle = '#EFECE5';
+        roundRect(ctx, 132, 500, 440, 62, 31);
+        ctx.fill();
+        ctx.fillStyle = '#1A1A1A';
+        ctx.font = '600 28px "JetBrains Mono", monospace';
+        ctx.fillText(`Ước tính sinh năm ${res.predictedYear}`, 166, 541);
+
+        // 3 Stats boxes
+        const stats = [
+          { label: 'ĐỘ TỰ TIN', val: `${res.confidence}%` },
+          { label: 'TUỔI TÂM HỒN', val: `${res.soulAge} tuổi` },
+          { label: 'SINH HỌC', val: document.getElementById('resBio').textContent }
+        ];
+        stats.forEach((st, idx) => {
+          const x = 132 + idx * 278;
+          ctx.fillStyle = '#F7F5F0';
+          ctx.strokeStyle = '#E3DFD6';
+          ctx.lineWidth = 2;
+          roundRect(ctx, x, 608, 258, 132, 18);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#66625B';
+          ctx.font = '600 20px "JetBrains Mono", monospace';
+          ctx.fillText(st.label, x + 22, 652);
+
+          ctx.fillStyle = '#1A1A1A';
+          ctx.font = '700 30px "JetBrains Mono", monospace';
+          ctx.fillText(st.val.slice(0, 14), x + 22, 704);
+        });
+
+        // Reading quote box
+        ctx.fillStyle = '#D9532F';
+        ctx.fillRect(132, 796, 8, 260);
+        ctx.fillStyle = '#F7F5F0';
+        ctx.fillRect(140, 796, 808, 260);
+
+        ctx.fillStyle = '#1A1A1A';
+        ctx.font = '400 30px "Be Vietnam Pro", sans-serif';
+        wrapCanvasText(ctx, res.reading || '', 176, 852, 740, 46);
+
+        // Footer
+        ctx.fillStyle = '#66625B';
+        ctx.font = '500 24px "JetBrains Mono", monospace';
+        ctx.fillText('12 câu hỏi ký ức · Tự học theo nhóm', 132, 1210);
+
+        const link = document.createElement('a');
+        link.download = `niendai-${res.predictedYear}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Đã tải thẻ kết quả PNG!');
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(' ');
+        let line = '';
+        let currY = y;
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line + words[n] + ' ';
+          if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+            ctx.fillText(line.trim(), x, currY);
+            line = words[n] + ' ';
+            currY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line.trim()) ctx.fillText(line.trim(), x, currY);
+      }
+
+      // =========================================================================
+      // THỐNG KÊ & MODAL
+      // =========================================================================
+      function updateAllStatsUI() {
+        const valid = state.sessions.filter((s) => typeof s.diff === 'number');
+        const learned = valid.filter((s) => !s.outlier);
+        const count = valid.length;
+
+        const mae = count > 0
+          ? (valid.reduce((acc, s) => acc + s.diff, 0) / count).toFixed(1)
+          : null;
+        const hitCount = valid.filter((s) => s.diff <= 2).length;
+        const hitRate = count > 0 ? Math.round((hitCount / count) * 100) : null;
+
+        document.getElementById('homeCount').textContent = String(count);
+        document.getElementById('homeMae').textContent = mae !== null ? `±${mae} tuổi` : '—';
+        document.getElementById('homeHitRate').textContent = hitRate !== null ? `${hitRate}%` : '—';
+
+        document.getElementById('mCount').textContent = String(learned.length);
+        document.getElementById('mMae').textContent = mae !== null ? `±${mae}` : '—';
+        document.getElementById('mHit').textContent = hitRate !== null ? `${hitRate}%` : '—';
+
+        // Sync badge
+        const dot = document.getElementById('homeSyncDot');
+        const txt = document.getElementById('homeSyncText');
+        if (state.syncMode === 'firebase' && state.firebaseUrl) {
+          dot.className = 'sync-dot online';
+          txt.textContent = `Đang đồng bộ nhóm qua Firebase (${count} lượt đã ghi nhận)`;
+        } else {
+          dot.className = 'sync-dot local';
+          txt.textContent = 'Chế độ cục bộ (localStorage) · Dán URL Firebase để học chung cả nhóm';
+        }
+
+        // Error distribution bars
+        const buckets = [
+          { label: 'Trúng 0', count: valid.filter((s) => s.diff === 0).length, good: true },
+          { label: 'Lệch 1–2', count: valid.filter((s) => s.diff >= 1 && s.diff <= 2).length, good: true },
+          { label: 'Lệch 3–4', count: valid.filter((s) => s.diff >= 3 && s.diff <= 4).length, good: false },
+          { label: 'Lệch ≥ 5', count: valid.filter((s) => s.diff >= 5).length, good: false }
+        ];
+        const chartEl = document.getElementById('errChart');
+        chartEl.innerHTML = '';
+        buckets.forEach((b) => {
+          const pct = count > 0 ? Math.round((b.count / count) * 100) : 0;
+          const row = document.createElement('div');
+          row.className = 'bar-row';
+          row.innerHTML = `
+            <span class="bar-label">${b.label}</span>
+            <div class="bar-track"><div class="bar-fill ${b.good ? 'good' : ''}" style="width:${pct}%"></div></div>
+            <span class="bar-count">${b.count}</span>
+          `;
+          chartEl.appendChild(row);
+        });
+
+        // Recent history
+        const histEl = document.getElementById('historyList');
+        histEl.innerHTML = '';
+        if (valid.length === 0) {
+          histEl.innerHTML = '<div style="font-size:12px; color:var(--ink-muted); padding:8px 0;">Chưa có lượt xác nhận nào. Hãy chơi 1 lượt và nhập tuổi thật ở cuối bài.</div>';
+        } else {
+          [...valid].reverse().slice(0, 12).forEach((s) => {
+            const cls = s.diff === 0 ? 'perfect' : (s.diff <= 2 ? 'close' : 'far');
+            const tag = s.outlier ? 'Ngoại lai' : (s.diff === 0 ? 'Trúng phóc' : `Lệch ±${s.diff}`);
+            const item = document.createElement('div');
+            item.className = 'history-item';
+            item.innerHTML = `
+              <span>Đoán ${s.predAge} · Thật ${s.realAge}</span>
+              <span class="badge-err ${cls}">${tag}</span>
+            `;
+            histEl.appendChild(item);
+          });
+        }
+      }
+
+      function openModal(tabName = 'overview') {
+        document.getElementById('modalBackdrop').classList.add('open');
+        document.getElementById('firebaseUrlInput').value = state.firebaseUrl || '';
+        selectModalTab(tabName);
+        updateAllStatsUI();
+      }
+
+      function closeModal() {
+        document.getElementById('modalBackdrop').classList.remove('open');
+      }
+
+      function selectModalTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === tabName);
+        });
+        document.getElementById('tabOverview').classList.toggle('active', tabName === 'overview');
+        document.getElementById('tabSync').classList.toggle('active', tabName === 'sync');
+      }
+
+      // =========================================================================
+      // GẮN SỰ KIỆN
+      // =========================================================================
+      document.getElementById('yearBadge').textContent = String(CURRENT_YEAR);
+
+      document.getElementById('btnHome').addEventListener('click', () => switchView('home'));
+      document.getElementById('btnStart').addEventListener('click', startQuiz);
+      document.getElementById('btnRetry').addEventListener('click', startQuiz);
+      document.getElementById('btnOpenSyncFromHome').addEventListener('click', () => openModal('sync'));
+      document.getElementById('btnStats').addEventListener('click', () => openModal('overview'));
+      document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+
+      document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'modalBackdrop') closeModal();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => selectModalTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btnSound').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        const btn = document.getElementById('btnSound');
+        btn.classList.toggle('active', state.soundEnabled);
+        document.getElementById('soundIconOn').style.display = state.soundEnabled ? 'block' : 'none';
+        document.getElementById('soundIconOff').style.display = state.soundEnabled ? 'none' : 'block';
+        document.getElementById('soundLabel').textContent = state.soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+        if (state.soundEnabled) {
+          audio.playClick(600);
+          audio.startAmbient();
+        } else {
+          audio.stopAmbient();
+        }
+      });
+
+      document.getElementById('btnBack').addEventListener('click', () => {
+        if (state.stepIndex > 0) {
+          audio.playClick(420);
+          state.stepIndex--;
+          renderCurrentStep();
+        }
+      });
+
+      document.getElementById('btnExactHit').addEventListener('click', () => {
+        if (state.lastResult) handleVerifyRealAge(state.lastResult.predictedAge);
+      });
+
+      document.getElementById('btnSubmitRealAge').addEventListener('click', () => {
+        const val = parseInt(document.getElementById('realAgeInput').value, 10);
+        handleVerifyRealAge(val);
+      });
+
+      document.getElementById('btnDownloadCard').addEventListener('click', downloadResultCard);
+
+      document.getElementById('btnSaveFirebase').addEventListener('click', async () => {
+        const raw = document.getElementById('firebaseUrlInput').value;
+        const clean = normalizeFirebaseUrl(raw);
+        const box = document.getElementById('syncStatusBox');
+        if (!clean) {
+          box.className = 'verify-feedback show warn';
+          box.textContent = 'URL phải bắt đầu bằng https:// (ví dụ https://ten-app.firebasedatabase.app).';
+          return;
+        }
+        state.firebaseUrl = clean;
+        safeSetStorage(STORAGE_FB_KEY, clean);
+        box.className = 'verify-feedback show';
+        box.textContent = 'Đang kết nối và tải dữ liệu nhóm...';
+        const r = await syncFromFirebase();
+        if (r.ok && r.mode === 'firebase') {
+          box.className = 'verify-feedback show ok';
+          box.textContent = `Kết nối thành công! Đã đồng bộ ${r.count} lượt từ nhóm.`;
+        } else {
+          box.className = 'verify-feedback show warn';
+          box.textContent = `Không đọc được dữ liệu (${r.error || 'Lỗi mạng'}). Kiểm tra lại URL và quyền Read/Write trên Firebase.`;
+        }
+      });
+
+      document.getElementById('btnClearFirebase').addEventListener('click', () => {
+        state.firebaseUrl = '';
+        safeRemoveStorage(STORAGE_FB_KEY);
+        document.getElementById('firebaseUrlInput').value = '';
+        syncFromFirebase();
+        const box = document.getElementById('syncStatusBox');
+        box.className = 'verify-feedback show ok';
+        box.textContent = 'Đã chuyển về chế độ lưu cục bộ (localStorage).';
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.sessions, null, 2)], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.download = `niendai-sessions-${CURRENT_YEAR}.json`;
+        link.href = URL.createObjectURL(blob);
+        link.click();
+        showToast('Đã xuất file JSON!');
+      });
+
+      document.getElementById('btnImportJson').addEventListener('click', () => {
+        document.getElementById('importFileInput').click();
+      });
+
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const arr = JSON.parse(reader.result);
+            if (!Array.isArray(arr)) throw new Error();
+            state.sessions = arr;
+            saveLocalSessions(arr);
+            rebuildLearnedWeights();
+            updateAllStatsUI();
+            showToast(`Đã nhập ${arr.length} lượt và cập nhật trọng số!`);
+          } catch (_) {
+            showToast('File JSON không hợp lệ.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnResetLocal').addEventListener('click', () => {
+        state.sessions = [];
+        saveLocalSessions([]);
+        rebuildLearnedWeights();
+        updateAllStatsUI();
+        showToast('Đã xóa log cục bộ trên máy này.');
+      });
+
+      // Khởi động
+      const savedFb = normalizeFirebaseUrl(safeGetStorage(STORAGE_FB_KEY));
+      state.firebaseUrl = savedFb || normalizeFirebaseUrl(DEFAULT_FIREBASE_URL);
+      syncFromFirebase();
+    })();
+  </script>
+</body>
+</html>
